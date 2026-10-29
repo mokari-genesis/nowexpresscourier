@@ -1,13 +1,14 @@
-import { Input } from "@/shared/ui/input";
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/ui/select";
-import { Button } from "@/shared/ui/button";
-import { PRIORITY_LABELS, STATUS_LABELS, TYPE_LABELS } from "../domain/labels";
+} from '@/shared/ui/select'
+
+import { PRIORITY_LABELS, STATUS_LABELS, TYPE_LABELS } from '../domain/labels'
 import {
   TICKET_PRIORITIES,
   TICKET_STATUSES,
@@ -16,13 +17,13 @@ import {
   type TicketPriority,
   type TicketStatus,
   type TicketType,
-} from "../types";
+} from '../types'
 
 interface TicketFiltersProps {
-  value: TicketListFilters;
-  resultLabel: string;
-  onChange: (next: TicketListFilters) => void;
-  onClear: () => void;
+  value: TicketListFilters
+  resultLabel: string
+  onChange: (next: TicketListFilters) => void
+  onClear: () => void
 }
 
 export function TicketFiltersBar({
@@ -33,33 +34,32 @@ export function TicketFiltersBar({
 }: TicketFiltersProps) {
   const hasActiveFilters =
     !!value.search?.trim() ||
-    (value.type && value.type !== "all") ||
-    (value.status && value.status !== "all") ||
-    (value.priority && value.priority !== "all");
+    (value.type && value.type !== 'all') ||
+    (value.status && value.status !== 'all') ||
+    (value.priority && value.priority !== 'all')
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+    <div className='flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between'>
+      <div className='flex flex-1 flex-col gap-2 sm:flex-row sm:items-center'>
         <Input
-          value={value.search ?? ""}
+          value={value.search ?? ''}
           onChange={(event) =>
             onChange({ ...value, search: event.target.value })
           }
-          placeholder="Buscar por código o título..."
-          className="sm:max-w-xs"
+          placeholder='Buscar por código o título...'
+          className='sm:max-w-xs'
         />
 
         <Select
-          value={value.type ?? "all"}
+          value={value.type ?? 'all'}
           onValueChange={(type) =>
-            onChange({ ...value, type: type as TicketType | "all" })
-          }
-        >
-          <SelectTrigger className="sm:w-[180px]">
-            <SelectValue placeholder="Tipo" />
+            onChange({ ...value, type: type as TicketType | 'all' })
+          }>
+          <SelectTrigger className='sm:w-[180px]'>
+            <SelectValue placeholder='Tipo' />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tipo: Todos</SelectItem>
+            <SelectItem value='all'>Tipo: Todos</SelectItem>
             {TICKET_TYPES.map((type) => (
               <SelectItem key={type} value={type}>
                 {TYPE_LABELS[type]}
@@ -69,16 +69,15 @@ export function TicketFiltersBar({
         </Select>
 
         <Select
-          value={value.status ?? "all"}
+          value={value.status ?? 'all'}
           onValueChange={(status) =>
-            onChange({ ...value, status: status as TicketStatus | "all" })
-          }
-        >
-          <SelectTrigger className="sm:w-[180px]">
-            <SelectValue placeholder="Estado" />
+            onChange({ ...value, status: status as TicketStatus | 'all' })
+          }>
+          <SelectTrigger className='sm:w-[180px]'>
+            <SelectValue placeholder='Estado' />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Estado: Todos</SelectItem>
+            <SelectItem value='all'>Estado: Todos</SelectItem>
             {TICKET_STATUSES.map((status) => (
               <SelectItem key={status} value={status}>
                 {STATUS_LABELS[status]}
@@ -88,19 +87,18 @@ export function TicketFiltersBar({
         </Select>
 
         <Select
-          value={value.priority ?? "all"}
+          value={value.priority ?? 'all'}
           onValueChange={(priority) =>
             onChange({
               ...value,
-              priority: priority as TicketPriority | "all",
+              priority: priority as TicketPriority | 'all',
             })
-          }
-        >
-          <SelectTrigger className="sm:w-[180px]">
-            <SelectValue placeholder="Prioridad" />
+          }>
+          <SelectTrigger className='sm:w-[180px]'>
+            <SelectValue placeholder='Prioridad' />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Prioridad: Todas</SelectItem>
+            <SelectItem value='all'>Prioridad: Todas</SelectItem>
             {TICKET_PRIORITIES.map((priority) => (
               <SelectItem key={priority} value={priority}>
                 {PRIORITY_LABELS[priority]}
@@ -110,14 +108,14 @@ export function TicketFiltersBar({
         </Select>
       </div>
 
-      <div className="flex items-center gap-3 text-sm text-muted-foreground">
+      <div className='text-muted-foreground flex items-center gap-3 text-sm'>
         {hasActiveFilters && (
-          <Button type="button" variant="ghost" size="sm" onClick={onClear}>
+          <Button type='button' variant='ghost' size='sm' onClick={onClear}>
             Limpiar filtros
           </Button>
         )}
         <span>{resultLabel}</span>
       </div>
     </div>
-  );
+  )
 }

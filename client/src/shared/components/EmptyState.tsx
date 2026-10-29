@@ -1,10 +1,10 @@
-import { cn } from "@/shared/utils/cn";
+import { cn } from '@/shared/utils/cn'
 
 interface EmptyStateProps {
-  title: string;
-  description?: string;
-  action?: React.ReactNode;
-  className?: string;
+  title: string
+  description?: string
+  action?: React.ReactNode
+  className?: string
 }
 
 export function EmptyState({
@@ -16,15 +16,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center",
+        'flex flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center',
         className
-      )}
-    >
-      <h3 className="text-sm font-medium">{title}</h3>
+      )}>
+      <h3 className='text-sm font-medium'>{title}</h3>
       {description && (
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+        <p className='text-muted-foreground mt-1 text-sm'>{description}</p>
       )}
-      {action && <div className="mt-4">{action}</div>}
+      {action && <div className='mt-4'>{action}</div>}
     </div>
-  );
+  )
 }

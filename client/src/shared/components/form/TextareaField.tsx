@@ -1,17 +1,19 @@
-import { Textarea } from "@/shared/ui/textarea";
-import { FormField } from "./Form";
-import { FormFieldWrapper } from "./FormField";
-import { useFormContext } from "react-hook-form";
-import type { FieldValues, FieldPath } from "react-hook-form";
+import { useFormContext } from 'react-hook-form'
+import type { FieldPath, FieldValues } from 'react-hook-form'
+
+import { Textarea } from '@/shared/ui/textarea'
+
+import { FormField } from './Form'
+import { FormFieldWrapper } from './FormField'
 
 interface TextareaFieldProps<T extends FieldValues> {
-  name: FieldPath<T>;
-  label?: string;
-  helperText?: string;
-  required?: boolean;
-  placeholder?: string;
-  disabled?: boolean;
-  rows?: number;
+  name: FieldPath<T>
+  label?: string
+  helperText?: string
+  required?: boolean
+  placeholder?: string
+  disabled?: boolean
+  rows?: number
 }
 
 export function TextareaField<T extends FieldValues>({
@@ -23,7 +25,7 @@ export function TextareaField<T extends FieldValues>({
   disabled,
   rows = 3,
 }: TextareaFieldProps<T>) {
-  const { control } = useFormContext<T>();
+  const { control } = useFormContext<T>()
 
   return (
     <FormField name={name} control={control}>
@@ -32,8 +34,7 @@ export function TextareaField<T extends FieldValues>({
           label={label}
           helperText={helperText}
           error={fieldState.error}
-          required={required}
-        >
+          required={required}>
           <Textarea
             placeholder={placeholder}
             disabled={disabled}
@@ -47,5 +48,5 @@ export function TextareaField<T extends FieldValues>({
         </FormFieldWrapper>
       )}
     </FormField>
-  );
+  )
 }
