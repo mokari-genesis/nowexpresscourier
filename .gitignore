@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 # server/node_modules is a symlink into layers/nodejs (created by npm run setup)
 server/node_modules
 
