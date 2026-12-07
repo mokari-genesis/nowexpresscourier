@@ -13,9 +13,11 @@
     "deploy-prod:api": "AWS_PROFILE=${AWS_PROFILE:-traestodo} sh -c 'cd server/services/api && ../../layers/nodejs/node_modules/.bin/serverless deploy --stage prod'"
   },
   "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "husky": "^9.0.0",
     "lint-staged": "^15.0.0",
-    "prettier": "^3.0.0"
+    "prettier": "^3.0.0",
+    "prettier-plugin-tailwindcss": "^0.6.11"
   },
   "lint-staged": {
     "server/**/*.{js,json,md,yml,yaml}": [
