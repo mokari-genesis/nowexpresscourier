@@ -1,28 +1,30 @@
+import { useFormContext } from 'react-hook-form'
+import type { FieldPath, FieldValues } from 'react-hook-form'
+
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/ui/select";
-import { FormField } from "./Form";
-import { FormFieldWrapper } from "./FormField";
-import { useFormContext } from "react-hook-form";
-import type { FieldValues, FieldPath } from "react-hook-form";
+} from '@/shared/ui/select'
+
+import { FormField } from './Form'
+import { FormFieldWrapper } from './FormField'
 
 export interface SelectOption {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 
 interface SelectFieldProps<T extends FieldValues> {
-  name: FieldPath<T>;
-  label?: string;
-  helperText?: string;
-  required?: boolean;
-  placeholder?: string;
-  disabled?: boolean;
-  options: SelectOption[];
+  name: FieldPath<T>
+  label?: string
+  helperText?: string
+  required?: boolean
+  placeholder?: string
+  disabled?: boolean
+  options: SelectOption[]
 }
 
 export function SelectField<T extends FieldValues>({
@@ -30,11 +32,11 @@ export function SelectField<T extends FieldValues>({
   label,
   helperText,
   required,
-  placeholder = "Select…",
+  placeholder = 'Select…',
   disabled,
   options,
 }: SelectFieldProps<T>) {
-  const { control } = useFormContext<T>();
+  const { control } = useFormContext<T>()
 
   return (
     <FormField name={name} control={control}>
@@ -43,13 +45,11 @@ export function SelectField<T extends FieldValues>({
           label={label}
           helperText={helperText}
           error={fieldState.error}
-          required={required}
-        >
+          required={required}>
           <Select
-            value={(field.value as string) ?? ""}
+            value={(field.value as string) ?? ''}
             onValueChange={field.onChange}
-            disabled={disabled}
-          >
+            disabled={disabled}>
             <SelectTrigger aria-invalid={!!fieldState.error}>
               <SelectValue placeholder={placeholder} />
             </SelectTrigger>
@@ -64,5 +64,5 @@ export function SelectField<T extends FieldValues>({
         </FormFieldWrapper>
       )}
     </FormField>
-  );
+  )
 }

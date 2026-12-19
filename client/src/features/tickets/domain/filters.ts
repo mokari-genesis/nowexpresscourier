@@ -1,55 +1,55 @@
-import type { Ticket, TicketListFilters } from "../types";
+import type { Ticket, TicketListFilters } from '../types'
 
 export function matchesTicketFilters(
   ticket: Ticket,
   filters: TicketListFilters
 ): boolean {
-  const search = filters.search?.trim().toLowerCase();
+  const search = filters.search?.trim().toLowerCase()
   if (search) {
     const haystack = [
       ticket.publicCode,
       ticket.title,
       ticket.description,
-      ticket.summary ?? "",
-      ticket.linkedPackage?.guideCode ?? "",
-      ticket.linkedPackage?.clientName ?? "",
+      ticket.summary ?? '',
+      ticket.linkedPackage?.guideCode ?? '',
+      ticket.linkedPackage?.clientName ?? '',
     ]
-      .join(" ")
-      .toLowerCase();
+      .join(' ')
+      .toLowerCase()
 
     if (!haystack.includes(search)) {
-      return false;
+      return false
     }
   }
 
-  if (filters.type && filters.type !== "all" && ticket.type !== filters.type) {
-    return false;
+  if (filters.type && filters.type !== 'all' && ticket.type !== filters.type) {
+    return false
   }
 
   if (
     filters.status &&
-    filters.status !== "all" &&
+    filters.status !== 'all' &&
     ticket.status !== filters.status
   ) {
-    return false;
+    return false
   }
 
   if (
     filters.priority &&
-    filters.priority !== "all" &&
+    filters.priority !== 'all' &&
     ticket.priority !== filters.priority
   ) {
-    return false;
+    return false
   }
 
-  return true;
+  return true
 }
 
 export function filterTickets(
   tickets: Ticket[],
   filters: TicketListFilters
 ): Ticket[] {
-  return tickets.filter((ticket) => matchesTicketFilters(ticket, filters));
+  return tickets.filter((ticket) => matchesTicketFilters(ticket, filters))
 }
 
 export function paginateTickets(
@@ -57,7 +57,7 @@ export function paginateTickets(
   page: number,
   pageSize: number
 ): Ticket[] {
-  const safePage = Math.max(1, page);
-  const start = (safePage - 1) * pageSize;
-  return tickets.slice(start, start + pageSize);
+  const safePage = Math.max(1, page)
+  const start = (safePage - 1) * pageSize
+  return tickets.slice(start, start + pageSize)
 }

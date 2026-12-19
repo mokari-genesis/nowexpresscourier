@@ -1,21 +1,21 @@
-import * as React from "react";
+import * as React from 'react'
 import {
+  type Control,
+  Controller,
+  type DefaultValues,
+  type FieldPath,
+  type FieldValues,
+  type Resolver,
   FormProvider as RHFFormProvider,
   useFormContext,
-  Controller,
   type UseFormReturn,
-  type FieldValues,
-  type DefaultValues,
-  type Resolver,
-  type Control,
-  type FieldPath,
-} from "react-hook-form";
+} from 'react-hook-form'
 
 interface FormProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  onSubmit: (values: T) => void | Promise<void>;
-  children: React.ReactNode;
-  className?: string;
+  form: UseFormReturn<T>
+  onSubmit: (values: T) => void | Promise<void>
+  children: React.ReactNode
+  className?: string
 }
 
 export function Form<T extends FieldValues>({
@@ -29,40 +29,47 @@ export function Form<T extends FieldValues>({
       <form
         className={className}
         onSubmit={form.handleSubmit(onSubmit)}
-        noValidate
-      >
+        noValidate>
         {children}
       </form>
     </RHFFormProvider>
-  );
+  )
 }
 
 export function useFormContextSafe<T extends FieldValues>() {
-  return useFormContext<T>();
+  return useFormContext<T>()
 }
 
 interface FormFieldContextValue<T extends FieldValues> {
-  name: FieldPath<T>;
+  name: FieldPath<T>
 }
 
-const FormFieldContext = React.createContext<FormFieldContextValue<FieldValues> | null>(null);
+const FormFieldContext =
+  React.createContext<FormFieldContextValue<FieldValues> | null>(null)
 
 export function useFormField<T extends FieldValues>() {
-  const ctx = React.useContext(FormFieldContext) as FormFieldContextValue<T> | null;
+  const ctx = React.useContext(
+    FormFieldContext
+  ) as FormFieldContextValue<T> | null
   if (!ctx) {
-    throw new Error("useFormField must be used within FormField");
+    throw new Error('useFormField must be used within FormField')
   }
-  return ctx;
+  return ctx
 }
 
 interface FormFieldProps<T extends FieldValues> {
-  name: FieldPath<T>;
-  control: Control<T>;
+  name: FieldPath<T>
+  control: Control<T>
   children: (props: {
-    field: { value: unknown; onChange: (value: unknown) => void; onBlur: () => void; ref: React.Ref<unknown> };
-    fieldState: { error?: { message?: string } };
-    formState: { isSubmitting: boolean };
-  }) => React.ReactNode;
+    field: {
+      value: unknown
+      onChange: (value: unknown) => void
+      onBlur: () => void
+      ref: React.Ref<unknown>
+    }
+    fieldState: { error?: { message?: string } }
+    formState: { isSubmitting: boolean }
+  }) => React.ReactNode
 }
 
 export function FormField<T extends FieldValues>({
@@ -75,11 +82,12 @@ export function FormField<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState, formState }) => (
-        <FormFieldContext.Provider value={{ name: name as FieldPath<FieldValues> }}>
+        <FormFieldContext.Provider
+          value={{ name: name as FieldPath<FieldValues> }}>
           {children({
             field: {
               ...field,
-              value: field.value ?? "",
+              value: field.value ?? '',
               onChange: field.onChange,
             },
             fieldState: {
@@ -90,7 +98,7 @@ export function FormField<T extends FieldValues>({
         </FormFieldContext.Provider>
       )}
     />
-  );
+  )
 }
 
-export type { UseFormReturn, FieldValues, DefaultValues, Resolver };
+export type { UseFormReturn, FieldValues, DefaultValues, Resolver }

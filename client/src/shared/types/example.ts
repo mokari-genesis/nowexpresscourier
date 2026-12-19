@@ -1,13 +1,13 @@
 export interface ExampleItem {
-  id: string;
-  title: string;
-  description: string;
-  createdAt: string;
+  id: string
+  title: string
+  description: string
+  createdAt: string
 }
 
 export interface CreateExamplePayload {
-  title: string;
-  description: string;
+  title: string
+  description: string
 }
 
-export type UpdateExamplePayload = Partial<CreateExamplePayload>;
+export type UpdateExamplePayload = Partial<CreateExamplePayload>

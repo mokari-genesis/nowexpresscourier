@@ -1,22 +1,26 @@
-import * as React from "react";
-import { render, type RenderOptions } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, MemoryRouter } from "react-router-dom";
-import { AuthProvider } from "@/features/auth/context/AuthContext";
+import * as React from 'react'
+import { BrowserRouter, MemoryRouter } from 'react-router-dom'
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render, type RenderOptions } from '@testing-library/react'
+
+import { AuthProvider } from '@/features/auth/context/AuthContext'
 
 function createWrapper(initialRoute?: string, queryClient?: QueryClient) {
-  const client = queryClient ?? new QueryClient({
-    defaultOptions: {
-      queries: { retry: 0 },
-      mutations: { retry: 0 },
-    },
-  });
+  const client =
+    queryClient ??
+    new QueryClient({
+      defaultOptions: {
+        queries: { retry: 0 },
+        mutations: { retry: 0 },
+      },
+    })
 
   return function Wrapper({ children }: { children: React.ReactNode }) {
-    const Router = initialRoute ? MemoryRouter : BrowserRouter;
+    const Router = initialRoute ? MemoryRouter : BrowserRouter
     const routerProps = initialRoute
       ? { initialEntries: [initialRoute], initialIndex: 0 }
-      : {};
+      : {}
 
     return (
       <QueryClientProvider client={client}>
@@ -24,20 +28,20 @@ function createWrapper(initialRoute?: string, queryClient?: QueryClient) {
           <Router {...routerProps}>{children}</Router>
         </AuthProvider>
       </QueryClientProvider>
-    );
-  };
+    )
+  }
 }
 
 export function renderWithProviders(
   ui: React.ReactElement,
   options: {
-    initialRoute?: string;
-    queryClient?: QueryClient;
-  } & Omit<RenderOptions, "wrapper"> = {}
+    initialRoute?: string
+    queryClient?: QueryClient
+  } & Omit<RenderOptions, 'wrapper'> = {}
 ) {
-  const { initialRoute, queryClient, ...renderOptions } = options;
-  const Wrapper = createWrapper(initialRoute, queryClient);
-  return render(ui, { wrapper: Wrapper, ...renderOptions });
+  const { initialRoute, queryClient, ...renderOptions } = options
+  const Wrapper = createWrapper(initialRoute, queryClient)
+  return render(ui, { wrapper: Wrapper, ...renderOptions })
 }
 
-export { createWrapper };
+export { createWrapper }

@@ -1,9 +1,13 @@
-import { RouterProvider } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AuthProvider } from "@/features/auth/context/AuthContext";
-import { AuthTokenProvider } from "@/app/providers/AuthTokenProvider";
-import { router } from "@/app/router/routes";
-import { Toaster } from "@/shared/ui/toaster";
+import { RouterProvider } from 'react-router-dom'
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+import { AuthTokenProvider } from '@/app/providers/AuthTokenProvider'
+import { router } from '@/app/router/routes'
+
+import { AuthProvider } from '@/features/auth/context/AuthContext'
+
+import { Toaster } from '@/shared/ui/toaster'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -12,7 +16,7 @@ const queryClient = new QueryClient({
       retry: 1,
     },
   },
-});
+})
 
 export function App() {
   return (
@@ -24,5 +28,5 @@ export function App() {
         </AuthTokenProvider>
       </AuthProvider>
     </QueryClientProvider>
-  );
+  )
 }

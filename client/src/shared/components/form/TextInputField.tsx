@@ -1,17 +1,19 @@
-import { Input } from "@/shared/ui/input";
-import { FormField } from "./Form";
-import { FormFieldWrapper } from "./FormField";
-import { useFormContext } from "react-hook-form";
-import type { FieldValues, FieldPath } from "react-hook-form";
+import { useFormContext } from 'react-hook-form'
+import type { FieldPath, FieldValues } from 'react-hook-form'
+
+import { Input } from '@/shared/ui/input'
+
+import { FormField } from './Form'
+import { FormFieldWrapper } from './FormField'
 
 interface TextInputFieldProps<T extends FieldValues> {
-  name: FieldPath<T>;
-  label?: string;
-  helperText?: string;
-  required?: boolean;
-  type?: string;
-  placeholder?: string;
-  disabled?: boolean;
+  name: FieldPath<T>
+  label?: string
+  helperText?: string
+  required?: boolean
+  type?: string
+  placeholder?: string
+  disabled?: boolean
 }
 
 export function TextInputField<T extends FieldValues>({
@@ -19,11 +21,11 @@ export function TextInputField<T extends FieldValues>({
   label,
   helperText,
   required,
-  type = "text",
+  type = 'text',
   placeholder,
   disabled,
 }: TextInputFieldProps<T>) {
-  const { control } = useFormContext<T>();
+  const { control } = useFormContext<T>()
 
   return (
     <FormField name={name} control={control}>
@@ -32,8 +34,7 @@ export function TextInputField<T extends FieldValues>({
           label={label}
           helperText={helperText}
           error={fieldState.error}
-          required={required}
-        >
+          required={required}>
           <Input
             type={type}
             placeholder={placeholder}
@@ -47,5 +48,5 @@ export function TextInputField<T extends FieldValues>({
         </FormFieldWrapper>
       )}
     </FormField>
-  );
+  )
 }

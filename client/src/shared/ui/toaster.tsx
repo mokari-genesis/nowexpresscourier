@@ -1,3 +1,4 @@
+import { useToast } from '@/shared/hooks/use-toast'
 import {
   Toast,
   ToastClose,
@@ -5,19 +6,24 @@ import {
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from "@/shared/ui/toast";
-import { useToast } from "@/shared/hooks/use-toast";
+} from '@/shared/ui/toast'
 
 export function Toaster() {
-  const { toasts } = useToast();
+  const { toasts } = useToast()
 
   return (
     <ToastProvider>
       <ToastViewport />
-      {toasts.map(function renderToast({ id, title, description, action, ...props }) {
+      {toasts.map(function renderToast({
+        id,
+        title,
+        description,
+        action,
+        ...props
+      }) {
         return (
           <Toast key={id} {...props}>
-            <div className="grid gap-1">
+            <div className='grid gap-1'>
               {title && <ToastTitle>{title}</ToastTitle>}
               {description && (
                 <ToastDescription>{description}</ToastDescription>
@@ -26,8 +32,8 @@ export function Toaster() {
             {action}
             <ToastClose />
           </Toast>
-        );
+        )
       })}
     </ToastProvider>
-  );
+  )
 }
