@@ -3,8 +3,8 @@
   "private": true,
   "description": "Monorepo root tooling",
   "scripts": {
-    "format": "prettier --write \"server/**/*.{js,json,md,yml,yaml}\" \"client/**/*.{ts,tsx,css,json,md}\"",
-    "format:check": "prettier --check \"server/**/*.{js,json,md,yml,yaml}\" \"client/**/*.{ts,tsx,css,json,md}\"",
+    "format": "prettier --write \"server/**/*.{js,json,md,yml,yaml}\" \"client/**/*.{ts,tsx,css,json,md}\" \"mobile/src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"server/**/*.{js,json,md,yml,yaml}\" \"client/**/*.{ts,tsx,css,json,md}\" \"mobile/src/**/*.{ts,tsx}\"",
     "prepare": "husky install",
     "setup:server": "npm --prefix server run setup",
     "deploy-dev:layers": "AWS_PROFILE=${AWS_PROFILE:-traestodo} sh -c 'cd server/layers && ./nodejs/node_modules/.bin/serverless deploy --stage dev'",
@@ -22,6 +22,9 @@
       "prettier --write"
     ],
     "client/**/*.{ts,tsx,css,json,md}": [
+      "prettier --write"
+    ],
+    "mobile/src/**/*.{ts,tsx}": [
       "prettier --write"
     ]
   }
