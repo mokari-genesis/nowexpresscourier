@@ -51,3 +51,6 @@ Thumbs.db
 .cache/
 tmp/
 temp/
+
+# Real package photos used for local barcode testing (contain customer addresses)
+/examples/
