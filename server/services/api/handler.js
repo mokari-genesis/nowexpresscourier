@@ -2,12 +2,16 @@ import * as util from 'libs/utils.js'
 import { router } from './router.js'
 import * as fn from 'libs/fn.js'
 import { Logger } from 'libs/logger.js'
+import { authenticate, AuthError } from 'libs/auth.js'
 
-//const { isValidToken } = require("vendor/aws/cognito");
+function logUser(user) {
+  if (!user) return null
+  return { userId: user.userId, role: user.role }
+}
 
-export const app = async event => {
+export const app = async (event, { authenticateUser = authenticate } = {}) => {
   try {
-    const request = fn.parseEvent(event)
+    const { authorization, ...request } = fn.parseEvent(event)
 
     const _routes = router()
     const route = fn.getRouteFromRequest({
@@ -15,61 +19,36 @@ export const app = async event => {
       request,
     })
 
-    console.log('route', route)
-
     if (!route) {
       return util.response(400, { message: 'Route not found.', request })
     }
 
-    const normalizedHeaders = util.normalizeKeysToLowercase(event.headers)
-
-    /*const isTokenValid = async () => {
-      if (route.public) {
-        return true;
-      }
-      return isValidToken(normalizedHeaders.authorization);
-    };*/
-
-    //const validToken = await isTokenValid();
-
-    /*if (!validToken && !route.public) {
-      Logger.unexpected("Invalid Token", normalizedHeaders.authorization);
-      return util.response(400, null, "Invalid authorization token");
-    }
-    const email = route.public
-      ? ""
-      : util.getUserEmailFromAuthorization(normalizedHeaders.authorization);
-    */
-    const user = {
-      email: 'm@m.com',
-      // Stub until real auth is wired — keeps non-public routes usable locally.
-      authorised: true,
-    }
-    //isAuthorized is a function that checks if the user is authorized to access the api
+    let user = null
     if (!route.public) {
-      const isAuthorized = user?.authorised ?? false
-      const userId = user?.userId
+      try {
+        user = await authenticateUser(authorization)
+      } catch (e) {
+        if (!(e instanceof AuthError)) throw e
+        Logger.info('auth rejected', { path: request.path, reason: e.message })
+        return util.response(e.statusCode, null, e.message)
+      }
 
-      if (!isAuthorized) {
-        Logger.unexpected('Unauthorized', { user })
-        return util.response(
-          400,
-          null,
-          `User with email ${user.email} is not authorized.`
-        )
+      if (route.roles && !route.roles.includes(user.role)) {
+        Logger.info('role rejected', { path: request.path, role: user.role })
+        return util.response(403, null, 'This account cannot access this resource.')
       }
     }
 
+    const params = fn.getParamsFromRequest(route, request)
     Logger.info('input', {
-      request: { ...request, user },
-      params: fn.getParamsFromRequest(route, request),
+      path: request.path,
+      method: request.httpMethod,
+      user: logUser(user),
+      params,
     })
-    const rsp = await route.handler({
-      request: { ...request, user },
-      params: fn.getParamsFromRequest(route, request),
-    })
+    const rsp = await route.handler({ request: { ...request, user }, params })
 
-    Logger.info('output', rsp)
+    Logger.info('output', { status: rsp?.status, msg: rsp?.msg })
     return util.response(200, rsp, rsp?.msg || 'done')
   } catch (e) {
     Logger.unexpected(e, 'ERROR')

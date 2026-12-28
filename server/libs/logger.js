@@ -32,7 +32,7 @@ function LoggerFn(metadata) {
       consoleFn({ msg, data, metadata })
 
   return {
-    info: lg(console.log),
+    info: (msg, data = {}) => console.log({ msg, data, metadata }),
     error: lg(activeConsoleError),
     unexpected: (msg, data = {}) =>
       activeConsoleError('[UNEXPECTED]', msg, data, metadata),
