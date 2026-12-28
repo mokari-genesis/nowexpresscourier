@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { AuthError } from 'libs/auth.js'
-import { app } from './handler.js'
-import { me } from './users.js'
-import reportsRoutes from './routes/reports.js'
+import { app } from '../services/api/handler.js'
+import { me } from '../services/api/users.js'
+import reportsRoutes from '../services/api/routes/reports.js'
 
 const event = ({ path, authorization } = {}) => ({
   httpMethod: 'GET',

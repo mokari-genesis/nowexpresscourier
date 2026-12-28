@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it, before, after } from 'node:test'
 import { closePool } from 'libs/db.js'
-import { getGuides, getGuidesOriginal } from './guides.js'
+import { getGuides, getGuidesOriginal } from '../entityQueries/guides.js'
 
 const DEFAULT_PARAMS = {
   packageId: 0,

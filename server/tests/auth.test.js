@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { generateKeyPairSync, createSign } from 'node:crypto'
 import { describe, it } from 'node:test'
 import { FetchError } from 'aws-jwt-verify/error'
-import { authenticate, AuthError, bearerToken, createIdTokenVerifier } from './auth.js'
+import { authenticate, AuthError, bearerToken, createIdTokenVerifier } from '../libs/auth.js'
 
 const POOL_ID = 'us-east-1_TESTPOOL1'
 const ISSUER = `https://cognito-idp.us-east-1.amazonaws.com/${POOL_ID}`

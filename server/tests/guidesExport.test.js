@@ -9,7 +9,7 @@ import {
   formatExportDateTime,
   guidesToCsv,
   parseIsoDateOnly,
-} from './guidesExport.js'
+} from '../libs/guidesExport.js'
 
 describe('guidesExport', () => {
   describe('assertExportDateRange', () => {

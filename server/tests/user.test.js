@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { AmbiguousClientError, userFromJoinRows } from './user.js'
+import { AmbiguousClientError, userFromJoinRows } from '../entityQueries/user.js'
 
 const staff = {
   userId: 3,
