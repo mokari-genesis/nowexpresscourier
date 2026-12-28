@@ -11,6 +11,11 @@ custom:
   # Secrets Manager secret name must be exactly: prod/nowExpress | dev/nowExpress
   apisecret: ${ssm:/aws/reference/secretsmanager/${self:custom.secretEnv}/nowExpress}
 
+  # Shared with prime-web: same "prime" user pool. App clients: primeWeb, primeMobile.
+  cognito:
+    userPoolId: us-east-1_DTPqTFeuB
+    clientIds: 24k557ta1bv9u5fo72eigidu14,2mn86ckfngvac50657j7b06r0f
+
 provider:
   name: aws
   runtime: nodejs22.x
@@ -22,7 +27,8 @@ provider:
 
   environment:
     #ACCOUNT_ID: ${self:custom.apisecret.ACCOUNT_ID}
-    #AWS_POOL_ID: ${self:custom.apisecret.AWS_POOL_ID}
+    COGNITO_USER_POOL_ID: ${self:custom.cognito.userPoolId}
+    COGNITO_CLIENT_IDS: ${self:custom.cognito.clientIds}
     STAGE: ${self:provider.stage}
     CURRENT_ENV: ${self:provider.stage}
     APP_ENV: ${self:custom.secretEnv}

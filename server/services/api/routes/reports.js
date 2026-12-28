@@ -6,11 +6,13 @@ export default [
     method: 'GET',
     handler: reports.exportGuides,
     public: false,
+    roles: ['warehousemiami'],
   },
   {
     path: 'reports/guides',
     method: 'GET',
     handler: reports.guides,
-    public: true,
+    public: false,
+    roles: ['warehousemiami'],
   },
 ]

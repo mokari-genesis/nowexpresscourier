@@ -8,7 +8,8 @@
     "setup": "npm --prefix layers/nodejs install && node ./scripts/link-node-modules.mjs",
     "format": "prettier --write \"**/*.{js,json,md,yml,yaml}\"",
     "check-format": "prettier --check \"**/*.{js,json,md,yml,yaml}\"",
-    "test": "node --test --test-force-exit \"entityQueries/**/*.test.js\" \"libs/**/*.test.js\"",
+    "test": "node --test --test-force-exit \"entityQueries/**/*.test.js\" \"libs/**/*.test.js\" \"services/**/*.test.js\"",
+    "test:auth": "node --test --test-force-exit libs/auth.test.js entityQueries/user.test.js services/api/handler.test.js",
     "test:guides": "node --test --test-force-exit entityQueries/guides.test.js",
     "test:export": "node --test --test-force-exit libs/guidesExport.test.js"
   }

@@ -9,16 +9,32 @@ Expo (React Native) app for iOS and Android with two kinds of users:
   and Perfil (account and delivery settings).
 
 The signed-in user's `role` decides which part of the app is reachable (`Stack.Protected`
-in `src/app/_layout.tsx`). The role comes from the user's Cognito groups
-(`cognito:groups`), mapped in `src/features/auth/cognito-groups.ts`. Users without an
-allowed group are rejected at sign-in. The group names there are placeholders until the
-final list from the user pool is confirmed.
+in `src/app/_layout.tsx`). It comes from `usuarios.type` (the same value as the Cognito
+`profile` attribute), mapped in `src/features/auth/roles.ts`: `warehousemiami` opens the
+warehouse app and `cliente` the client portal. Everyone else is rejected at sign-in.
 
-The backend is not wired yet. Login and all data come from in-memory mocks in
-`src/features/auth/session-provider.tsx`, `src/features/packages/api.ts` and
-`src/features/client/api.ts`. Mock accounts:
+## Login
 
-| Email                               | Password      | Group            | Result          |
+`EXPO_PUBLIC_AUTH_MODE` picks how login works. Both variables are read when the bundle is
+built, so restart Metro (or republish) after changing them.
+
+- **`cognito`**: signs in against the legacy "prime" user pool (shared with prime-web)
+  through the `primeMobile` app client, then calls `GET /api/users/me` on
+  `server/services/api` to get the role and casillero. Tokens are kept in
+  `expo-secure-store` and the ID token is renewed automatically. Requires
+  `EXPO_PUBLIC_API_URL`, the API base URL including the stage (e.g.
+  `https://xxxx.execute-api.us-east-1.amazonaws.com/dev`).
+- **anything else (default)**: the demo accounts below, so the app works in Expo Go
+  without a backend.
+
+```bash
+EXPO_PUBLIC_AUTH_MODE=cognito EXPO_PUBLIC_API_URL=https://…/dev pnpm start
+```
+
+Package and client data still come from in-memory mocks in `src/features/packages/api.ts`
+and `src/features/client/api.ts`. Demo accounts:
+
+| Email                               | Password      | Profile          | Result          |
 | ----------------------------------- | ------------- | ---------------- | --------------- |
 | `kevin.morales@primenowexpress.com` | `bodega2026`  | `warehousemiami` | Warehouse app   |
 | `andrea.lopez@gmail.com`            | `cliente2026` | `cliente`        | Client portal   |
